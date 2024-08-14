@@ -1,5 +1,6 @@
-Version 3.0.0 introduces dynamic endpoint. 
-Streamers are not longer specific to an output (SRT, RTMP, File,...), the `DefaultStreamer` will infer the output from the parameter passed to `open`.
+Version 3.0.0 introduces dynamic endpoints. 
+
+Thanks to dynamic endpoints, streamers are not longer specific to an output (SRT, RTMP, File,...), the `DefaultStreamer` will infer the output from the parameter passed to `open`.
 
 Thus, specific streamers such as:
 - `CameraSrtLiveStreamer`
