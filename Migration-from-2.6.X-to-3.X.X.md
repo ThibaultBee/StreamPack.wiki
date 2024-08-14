@@ -1,4 +1,7 @@
-Version 3.0.0 introduces dynamic endpoint. With dynamic endpoint, specific streamers such as:
+Version 3.0.0 introduces dynamic endpoint. 
+Streamers are not longer specific to an output (SRT, RTMP, File,...), the `DefaultStreamer` will infer the output from the parameter passed to `open`.
+
+Thus, specific streamers such as:
 - `CameraSrtLiveStreamer`
 - `CameraRtmpLiveStreamer`
 - `CameraMp4FileStreamer`
