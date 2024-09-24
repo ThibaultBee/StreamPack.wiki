@@ -43,17 +43,23 @@ As said in the introduction, specific streamers have been removed. Replace them 
 
 ## Callbacks
 
-Streamer callbacks has been replaced by `Flow`:
+Streamers are not split in 2 parts:
+- pure Kotlin coroutine based streamers
+- callback streamers
+
+For coroutine based streamers, callbacks has been replaced by `Flow`:
 - `OnErrorListener` has been replaced by `throwable` `StateFlow`.
 - `OnConnectionListener` has been replaced by:
 1. `onFailed`: an exception could be thrown by `open` (or `startStream`) when trying to open
 2. `onSuccess`: if `open` (or `startStream`) does not return an exception
 3. `onLost`: you can get the streamer state with `isOpen` `StateFlow` (for SRT and RTMP, open = connected, closed = disconnected)
 
-
-
-
 ## Bitrate regulator 
 
 Instead of passing the regulator to the `SrtLiveStreamer`, use `addBitrateRegulatorController` and `removeBitrateRegulatorController` APIs.
 
+# Configuration
+
+## AudioConfig
+
+`enableEchoCanceler` and `enableNoiseSuppressor` have been removed from `AudioConfig` because it is a not a generic config but is related to `AudioRecord` class. Now, they are enabled by default and you can disable them in the `MicrophoneSource` constructor.
