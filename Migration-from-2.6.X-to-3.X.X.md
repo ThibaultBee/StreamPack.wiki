@@ -1,6 +1,7 @@
 Version 3.0.0 introduces dynamic endpoints. 
 
-Thanks to dynamic endpoints, streamers are not longer specific to an output (SRT, RTMP, File,...), the `DefaultStreamer` will infer the output from the parameter passed to `open`.
+With dynamic endpoints, streamers are not longer specific to an output (SRT, RTMP, File,...), the `DefaultStreamer` will infer the output from the parameter passed to `open`.
+However, as you can pass an endpoint to the `DefaultStreamer`, a streamer can be specific.
 
 Thus, specific streamers such as:
 - `CameraSrtLiveStreamer`
@@ -62,4 +63,11 @@ Instead of passing the regulator to the `SrtLiveStreamer`, use `addBitrateRegula
 
 ## AudioConfig
 
-`enableEchoCanceler` and `enableNoiseSuppressor` have been removed from `AudioConfig` because it is a not a generic config but is related to `AudioRecord` class. Now, they are enabled by default and you can disable them in the `MicrophoneSource` constructor.
+`enableEchoCanceler` and `enableNoiseSuppressor` have been removed from `AudioConfig` because it is a not a generic config but is related to `AudioRecord` class. Now, they are enabled by default. You can remove them when creating the `DefaultCameraStreamer` with:
+
+```
+val streamer = DefaultCameraStreamer(
+    context = context,
+    audioSourceInternal = MicrophoneSource()
+)
+```
