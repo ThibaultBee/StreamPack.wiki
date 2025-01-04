@@ -1,6 +1,6 @@
 Version 3.0.0 introduces dynamic endpoints. 
 
-With dynamic endpoints, streamers are not longer specific to an output (SRT, RTMP, File,...), the `DefaultStreamer` will infer the output from the parameter passed to `open`.
+With dynamic endpoints, streamers are not longer specific to an output (SRT, RTMP, File,...), the `SingleStreamer` will infer the output from the parameter passed to `open`.
 
 Thus, specific streamers such as:
 - `CameraSrtLiveStreamer`
@@ -8,10 +8,10 @@ Thus, specific streamers such as:
 - `CameraMp4FileStreamer`
 - ...
 have been removed in favor of the streamer with dynamic endpoint:
-- `DefaultCameraStreamer`
+- `CameraSingleStreamer`
 - ...
 
-However, as you can pass an endpoint to the `DefaultStreamer`, a streamer can be specific.
+However, as you can pass an endpoint to the `SingleStreamer`, a streamer can be specific.
 
 # Packages
 
@@ -35,9 +35,9 @@ implementation 'io.github.thibaultbee.streampack:streampack-services:3.X.X'
 # Streamers
 
 As said in the introduction, specific streamers have been removed. Replace them by:
-- `AudioOnlyXXXStreamer` -> `DefaultAudioOnlyStreamer`
-- `CameraXXXStreamer` -> `DefaultCameraStreamer`
-- `ScreenRecorderXXXStreamer` -> `DefaultScreenRecorderStreamer`
+- `AudioOnlyXXXStreamer` -> `AudioOnlySingleStreamer`
+- `CameraXXXStreamer` -> `CameraSingleStreamer`
+- `ScreenRecorderXXXStreamer` -> `ScreenRecorderSingleStreamer`
 
 ## `connect`/`disconnect`/`setFile`
 
@@ -64,10 +64,10 @@ Instead of passing the regulator to the `SrtLiveStreamer`, use `addBitrateRegula
 
 ## AudioConfig
 
-`enableEchoCanceler` and `enableNoiseSuppressor` have been removed from `AudioConfig` because it is a not a generic config but is related to `AudioRecord` class. Now, they are enabled by default. You can remove them when creating the `DefaultCameraStreamer` with:
+`enableEchoCanceler` and `enableNoiseSuppressor` have been removed from `AudioConfig` because it is a not a generic config but is related to `AudioRecord` class. Now, they are enabled by default. You can remove them when creating the `CameraSingleStreamer` with:
 
 ```
-val streamer = DefaultCameraStreamer(
+val streamer = CameraSingleStreamer(
     context = context,
     audioSourceInternal = MicrophoneSource()
 )
