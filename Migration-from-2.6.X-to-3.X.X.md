@@ -45,7 +45,7 @@ As said in the introduction, specific streamers have been removed. Replace them 
 
 ## Callbacks
 
-Streamers are not split in 2 parts:
+Streamers are now split in 2 parts:
 - pure Kotlin coroutine based streamers
 - callback streamers
 
@@ -62,9 +62,9 @@ Instead of passing the regulator to the `SrtLiveStreamer`, use `addBitrateRegula
 
 # Configuration
 
-## AudioConfig
+## `enableEchoCanceler` and `enableNoiseSuppressor`
 
-`enableEchoCanceler` and `enableNoiseSuppressor` have been removed from `AudioConfig` because it is a not a generic config but is related to `AudioRecord` class. Now, they are enabled by default. You can remove them when creating the `CameraSingleStreamer` with:
+`enableEchoCanceler` and `enableNoiseSuppressor` have been removed from `AudioConfig` because it is a not a generic config but is related to Android `AudioRecord` class. Now, they are enabled by default. You can remove them when creating the `CameraSingleStreamer` with:
 
 ```
 val streamer = CameraSingleStreamer(
