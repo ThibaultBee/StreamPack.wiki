@@ -40,11 +40,12 @@ of the `SingleStreamer`.
 Also, specific streamers such as:
 - `Camera*LiveStreamer`
 - `ScreenRecorder*LiveStreamer`
+
 have been removed in favor of the `SingleStreamer`.
 But, StreamPack comes with factories for `SingleStreamer`:
 
-- `CameraSingleStreamer`: a stream with a camera source
-- `ScreenRecorderSingleStreamer`: a stream with a screen recorder source
+- `cameraSingleStreamer`: a stream with a camera source
+- `screenRecorderSingleStreamer`: a stream with a screen recorder source
 
 # Multiple outputs
 
@@ -83,8 +84,8 @@ implementation 'io.github.thibaultbee.streampack:streampack-services:3.X.X'
 As said in the introduction, specific streamers have been removed. Replace them by:
 
 - `AudioOnlyXXXStreamer` -> `AudioOnlySingleStreamer`
-- `CameraXXXStreamer` -> `CameraSingleStreamer` factory
-- `ScreenRecorderXXXStreamer` -> `ScreenRecorderSingleStreamer` factory
+- `CameraXXXStreamer` -> `cameraSingleStreamer` factory
+- `ScreenRecorderXXXStreamer` -> `screenRecorderSingleStreamer` factory
 
 ## `connect`/`disconnect`/`setFile`
 
